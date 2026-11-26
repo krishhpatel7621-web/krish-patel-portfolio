@@ -1,0 +1,446 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  width: 100%;
+}
+
+.toolbarRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-dark-border);
+}
+
+.filterStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filterChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.48rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-dark-border);
+  background: var(--color-dark-surface);
+  color: var(--color-dark-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filterChip:hover {
+  border-color: var(--color-lime);
+  color: var(--color-surface);
+}
+
+.filterChipActive {
+  background: var(--color-lime);
+  border-color: var(--color-lime);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.chipCount {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+.gridStatus {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--color-dark-muted);
+}
+
+.gridStatus strong {
+  color: var(--color-lime);
+}
+
+/* Balanced Multi-Column Responsive Cinema Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem 1.5rem;
+  width: 100%;
+}
+
+.reelCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.posterTrigger {
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.posterBox {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-dark-border);
+  background: #101010;
+  transition: border-color 0.28s ease, box-shadow 0.32s ease;
+}
+
+.posterTrigger:hover .posterBox {
+  border-color: var(--color-lime);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+}
+
+.posterImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease-editorial), filter 0.35s ease;
+}
+
+.posterFocusUpper {
+  object-position: center 22%;
+}
+
+.posterFocusCenter {
+  object-position: center center;
+}
+
+.posterTrigger:hover .posterImg {
+  transform: scale(1.06);
+  filter: brightness(0.84);
+}
+
+.posterOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(17, 17, 17, 0.56) 0%,
+    rgba(17, 17, 17, 0.08) 46%,
+    rgba(17, 17, 17, 0.88) 100%
+  );
+  pointer-events: none;
+}
+
+.topOverlayMeta,
+.bottomOverlayMeta {
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  z-index: 2;
+}
+
+.topOverlayMeta {
+  top: 0.85rem;
+}
+
+.bottomOverlayMeta {
+  bottom: 0.85rem;
+}
+
+.indexTag,
+.yearTag,
+.durBadge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-surface);
+  background: rgba(23, 23, 23, 0.78);
+  padding: 0.24rem 0.56rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.catBadge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-ink);
+  background: var(--color-lime);
+  padding: 0.24rem 0.6rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+/* Animated Centered Play Control */
+.playWrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.playHalo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(184, 239, 114, 0.48);
+  opacity: 0;
+  transform: scale(0.84);
+  transition: transform 0.45s var(--ease-editorial), opacity 0.35s ease;
+}
+
+.posterTrigger:hover .playHalo {
+  opacity: 1;
+  transform: scale(1.22);
+}
+
+.playBtn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(49, 91, 250, 0.94);
+  color: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+  transition: transform 0.32s var(--ease-editorial), background-color 0.25s ease, color 0.25s ease;
+}
+
+.posterTrigger:hover .playBtn {
+  transform: scale(1.1);
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.titleRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-surface);
+  line-height: 1.32;
+}
+
+.desc {
+  font-size: 0.87rem;
+  color: var(--color-dark-muted);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.techRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-lime);
+  opacity: 0.92;
+  margin-top: 0.15rem;
+}
+
+/* Cinema Video Modal */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  background: rgba(12, 12, 12, 0.92);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  overscroll-behavior: contain;
+}
+
+.modalPanel {
+  width: 100%;
+  max-width: 1020px;
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #181818;
+  border: 1px solid var(--color-dark-border);
+  border-radius: var(--radius-xl);
+  color: var(--color-surface);
+  padding: clamp(1rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-dark-border);
+}
+
+.modalIndex {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--color-lime);
+  margin-bottom: 0.35rem;
+}
+
+.modalTitle {
+  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+}
+
+.modalClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-dark-border);
+  background: var(--color-dark-surface);
+  color: var(--color-surface);
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.modalClose:hover {
+  border-color: var(--color-blue);
+  background: var(--color-blue);
+}
+
+.modalBody {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.playerFrame {
+  background: #000000;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-dark-border);
+}
+
+.playerPortrait {
+  width: clamp(240px, 34vw, 340px);
+  aspect-ratio: 9 / 16;
+  max-height: 70vh;
+}
+
+.playerLandscape {
+  width: clamp(280px, 50vw, 540px);
+  aspect-ratio: 16 / 9;
+}
+
+.videoElement {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.modalMetaCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.metaGroup span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-dark-muted);
+  margin-bottom: 0.2rem;
+}
+
+.metaGroup strong {
+  font-size: 0.95rem;
+  color: var(--color-surface);
+}
+
+.modalDesc {
+  color: var(--color-dark-muted);
+  line-height: 1.6;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--color-dark-border);
+}
+
+/* Smaller Desktop & Tablet -> Clean 2-Column Grid */
+@media (max-width: 1120px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.85rem 1.25rem;
+  }
+
+  .modalBody {
+    grid-template-columns: 1fr;
+  }
+
+  .playerPortrait,
+  .playerLandscape {
+    width: 100%;
+    max-width: 380px;
+    margin-inline: auto;
+  }
+}
+
+/* Mobile -> Clean 1-Column Full-Width Previews */
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1.65rem;
+  }
+
+  .topOverlayMeta,
+  .bottomOverlayMeta {
+    left: 0.65rem;
+    right: 0.65rem;
+  }
+
+  .playerPortrait {
+    max-height: 58vh;
+    max-height: 58dvh;
+  }
+
+  .playBtn {
+    width: 52px;
+    height: 52px;
+  }
+}

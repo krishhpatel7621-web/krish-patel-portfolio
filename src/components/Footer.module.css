@@ -1,0 +1,185 @@
+.footer {
+  background: var(--color-dark-bg);
+  color: var(--color-dark-text);
+  padding-block: clamp(4rem, 7vw, 6.5rem) 2.25rem;
+  border-top: 1px solid var(--color-dark-border);
+}
+
+.topGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  padding-bottom: clamp(3rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--color-dark-border);
+}
+
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.availabilityPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-dark-border);
+  background: var(--color-dark-surface);
+  font-size: 0.78rem;
+  color: var(--color-lime);
+  max-width: 100%;
+}
+
+.pulseDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-lime);
+  flex-shrink: 0;
+}
+
+.tagline {
+  max-width: 44ch;
+  color: var(--color-dark-muted);
+  font-size: var(--text-base);
+  line-height: 1.65;
+}
+
+.socialStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.directContacts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 0.35rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.emailLink {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
+  font-weight: 600;
+  color: var(--color-surface);
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+
+.emailLink:hover {
+  color: var(--color-lime);
+}
+
+.metaText {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-dark-muted);
+}
+
+.navCols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+  min-width: 0;
+}
+
+.colHeading {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-dark-muted);
+  margin-bottom: 1rem;
+}
+
+.linkList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.linkList a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  font-size: 0.92rem;
+  color: var(--color-dark-text);
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.linkList a:hover {
+  color: var(--color-lime);
+  padding-left: 4px;
+}
+
+.wordmarkRow {
+  padding-block: clamp(2rem, 4.5vw, 3.5rem) clamp(1.25rem, 2.5vw, 2rem);
+  overflow: hidden;
+}
+
+.giantWordmark {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 11vw, 9.75rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: var(--color-dark-text);
+  user-select: none;
+}
+
+.giantWordmark span {
+  color: var(--color-blue);
+  font-size: 0.45em;
+  vertical-align: top;
+  margin-left: 0.08em;
+}
+
+.bottomBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  font-size: 0.82rem;
+  color: var(--color-dark-muted);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-dark-border);
+}
+
+@media (max-width: 900px) {
+  .topGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .linkList {
+    gap: 0.15rem;
+  }
+
+  .linkList a {
+    min-height: 44px;
+    padding-block: 0.3rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .navCols {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 440px) {
+  .navCols {
+    grid-template-columns: 1fr;
+  }
+}

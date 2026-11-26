@@ -1,0 +1,589 @@
+.labBox {
+  background: var(--color-surface);
+  border: 1px solid var(--color-stone-strong);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 22px 60px rgba(23, 23, 23, 0.06);
+}
+
+/* Tier 1: Presets & Functional Actions Bar */
+.utilityBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 0.95rem 1.5rem;
+  background: var(--color-bg-elevated);
+  border-bottom: 1px solid var(--color-stone);
+}
+
+.presetsGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.9rem;
+}
+
+.presetPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.presetBtn {
+  padding: 0.34rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-stone-strong);
+  background: var(--color-surface);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  transition: transform 0.2s var(--ease-editorial),
+              background-color 0.2s ease,
+              border-color 0.2s ease,
+              color 0.2s ease;
+}
+
+.presetBtn:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+.presetBtnActive {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.actionsGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.actionBtn {
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-stone-strong);
+  background: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  transition: transform 0.2s var(--ease-editorial),
+              background-color 0.2s ease,
+              border-color 0.2s ease,
+              color 0.2s ease;
+}
+
+.actionBtn:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-ink);
+  background: var(--color-bg);
+}
+
+.actionBtnPrimary {
+  background: var(--color-blue);
+  border-color: var(--color-blue);
+  color: var(--color-surface);
+}
+
+.actionBtnPrimary:hover {
+  background: var(--color-blue-hover);
+  border-color: var(--color-blue-hover);
+  color: var(--color-surface);
+}
+
+.copyToast {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #1B6E2F;
+  background: #EAF8E6;
+  border: 1px solid #96D84A;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+}
+
+/* Tier 2: Main 4 Interactive Controls */
+.controlsBar {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 0.85fr;
+  gap: 1.25rem 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--color-stone);
+  align-items: center;
+  background: var(--color-surface);
+}
+
+.controlGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.controlLabel {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-subtle);
+}
+
+.valueBadge {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--color-blue);
+  background: var(--color-blue-soft);
+  padding: 0.14rem 0.48rem;
+  border-radius: var(--radius-sm);
+}
+
+.valueMuted {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-ink-muted);
+}
+
+.wordPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.pill {
+  padding: 0.35rem 0.68rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-stone);
+  background: var(--color-bg);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  transition: transform 0.18s var(--ease-editorial),
+              background-color 0.2s ease,
+              border-color 0.2s ease,
+              color 0.2s ease;
+}
+
+.pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-blue);
+  color: var(--color-ink);
+}
+
+.pillActive {
+  background: var(--color-blue);
+  border-color: var(--color-blue);
+  color: var(--color-surface);
+}
+
+/* Custom Crisp Slider Styling (44px accessible touch height) */
+.rangeInput {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.rangeInput::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--color-stone);
+}
+
+.rangeInput::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: var(--color-blue);
+  border: 2px solid var(--color-surface);
+  box-shadow: 0 2px 8px rgba(49, 91, 250, 0.35);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.rangeInput::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+  background: var(--color-blue-hover);
+}
+
+.rangeInput::-moz-range-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--color-stone);
+}
+
+.rangeInput::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-blue);
+  border: 2px solid var(--color-surface);
+  box-shadow: 0 2px 8px rgba(49, 91, 250, 0.35);
+  cursor: pointer;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--color-stone-strong);
+  transition: transform 0.2s var(--ease-editorial), box-shadow 0.2s ease;
+}
+
+.swatch:hover {
+  transform: scale(1.12);
+}
+
+.swatch_paper { background: #F5F3EE; }
+.swatch_ink { background: #171717; }
+.swatch_blue { background: #315BFA; }
+.swatch_lime { background: #B8EF72; }
+
+.swatchActive {
+  outline: 2.5px solid var(--color-blue);
+  outline-offset: 2px;
+  transform: scale(1.06);
+}
+
+/* Central Interactive Canvas */
+.stage {
+  position: relative;
+  min-height: clamp(340px, 44vw, 470px);
+  padding: clamp(1.35rem, 3vw, 2rem);
+  background: var(--canvas-background, #171717);
+  color: var(--experiment-color, #F5F3EE);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  overflow: hidden;
+  transition: background-color 0.38s var(--ease-editorial), color 0.38s ease;
+}
+
+.canvasGridOverlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(var(--grid-rgb, 255, 255, 255), 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--grid-rgb, 255, 255, 255), 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.9) 20%, transparent 80%);
+  pointer-events: none;
+}
+
+.canvasSpotlight {
+  position: absolute;
+  inset: -15% 10%;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(var(--grid-rgb, 255, 255, 255), 0.08) 0%,
+    transparent 66%
+  );
+  pointer-events: none;
+  animation: spotlightDrift 9s ease-in-out infinite alternate;
+}
+
+@keyframes spotlightDrift {
+  0% { transform: translate3d(-3%, 0, 0) scale(1); }
+  100% { transform: translate3d(3%, -2%, 0) scale(1.06); }
+}
+
+.stageTopHud,
+.stageBottomHud {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.stageMeta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  opacity: 0.76;
+}
+
+.stageTelemetry {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(var(--grid-rgb, 255, 255, 255), 0.16);
+  background: rgba(var(--shadow-rgb, 0, 0, 0), 0.18);
+  color: var(--experiment-accent, #B8EF72);
+  font-weight: 600;
+}
+
+.typographyStage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(0.25rem, 2vw, 1.5rem);
+  perspective: 1100px;
+}
+
+.kineticText {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  letter-spacing: var(--tracking, -0.04em);
+  transform-style: preserve-3d;
+  transform:
+    perspective(950px)
+    rotateY(calc(var(--perspective, -8deg) * 0.72))
+    rotateX(var(--tilt-x, 4deg))
+    skewX(var(--perspective, -8deg));
+  transition: letter-spacing 0.18s var(--ease-editorial),
+              transform 0.24s var(--ease-editorial);
+  animation: wordSwapReveal 0.42s var(--ease-editorial) both;
+}
+
+@keyframes wordSwapReveal {
+  from {
+    opacity: 0.3;
+    filter: blur(2px);
+    transform: perspective(950px) scale(0.95) rotateY(calc(var(--perspective, -8deg) * 0.72)) skewX(var(--perspective, -8deg));
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform:
+      perspective(950px)
+      rotateY(calc(var(--perspective, -8deg) * 0.72))
+      rotateX(var(--tilt-x, 4deg))
+      skewX(var(--perspective, -8deg));
+  }
+}
+
+.kineticTop {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 11.5vw, 9.25rem);
+  font-weight: 800;
+  line-height: 0.86;
+  user-select: none;
+  color: var(--experiment-color, #F5F3EE);
+  /* Layered 3D Studio Extrusion + Cast Depth */
+  text-shadow:
+    0 calc(1px * var(--shadow-depth, 1)) 0 var(--experiment-extrude, #2E3440),
+    calc(var(--perspective-num, -8) * -0.15px * var(--shadow-depth, 1)) calc(3px * var(--shadow-depth, 1)) 0 var(--experiment-extrude, #2E3440),
+    calc(var(--perspective-num, -8) * -0.3px * var(--shadow-depth, 1)) calc(6px * var(--shadow-depth, 1)) 0 var(--experiment-extrude, #2E3440),
+    calc(var(--perspective-num, -8) * -0.45px * var(--shadow-depth, 1)) calc(12px * var(--shadow-depth, 1)) calc(18px * var(--shadow-depth, 1)) rgba(var(--shadow-rgb, 0, 0, 0), 0.42);
+  transition: text-shadow 0.24s ease, color 0.3s ease;
+}
+
+/* Specular Studio Highlight Pass */
+.kineticTop::after {
+  content: attr(data-word);
+  position: absolute;
+  inset: 0;
+  text-shadow: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.24) 48%,
+    transparent 76%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  pointer-events: none;
+  animation: sheenSweep 6s ease-in-out infinite alternate;
+}
+
+@keyframes sheenSweep {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* Coordinated Floor Projection responding to perspective + depth */
+.kineticShadow {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 11.5vw, 9.25rem);
+  font-weight: 800;
+  line-height: 0.86;
+  user-select: none;
+  pointer-events: none;
+  color: var(--experiment-soft, #B8B4AA);
+  transform-origin: top center;
+  transform:
+    perspective(520px)
+    rotateX(calc(54deg + var(--shadow-depth, 1) * 5deg))
+    scaleY(calc(-0.46 - var(--shadow-depth, 1) * 0.1))
+    skewX(calc(var(--perspective, -8deg) * -1.15))
+    translateY(calc(-4px * var(--shadow-depth, 1)));
+  opacity: calc(0.14 + var(--shadow-depth, 1) * 0.14);
+  filter: blur(calc(var(--shadow-depth, 1) * 1.4px));
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 5%, rgba(0, 0, 0, 0) 92%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 5%, rgba(0, 0, 0, 0) 92%);
+  transition: transform 0.24s var(--ease-editorial), opacity 0.24s ease, filter 0.24s ease;
+}
+
+/* Motion Preset Gentle Kinetic Oscillation */
+.stage[data-preset="motion"] .kineticText {
+  animation:
+    wordSwapReveal 0.42s var(--ease-editorial) both,
+    motionFloat 4.2s ease-in-out infinite alternate;
+}
+
+.stage[data-preset="motion"] .kineticShadow {
+  animation: shadowBreathe 4.2s ease-in-out infinite alternate;
+}
+
+@keyframes motionFloat {
+  0% {
+    transform:
+      perspective(950px)
+      rotateY(calc(var(--perspective, -8deg) * 0.72 - 3deg))
+      rotateX(var(--tilt-x, 5deg))
+      skewX(var(--perspective, -8deg))
+      translateY(2px);
+  }
+  100% {
+    transform:
+      perspective(950px)
+      rotateY(calc(var(--perspective, -8deg) * 0.72 + 3deg))
+      rotateX(calc(var(--tilt-x, 5deg) + 2deg))
+      skewX(var(--perspective, -8deg))
+      translateY(-6px);
+  }
+}
+
+@keyframes shadowBreathe {
+  0% {
+    opacity: 0.34;
+    filter: blur(1.4px);
+  }
+  100% {
+    opacity: 0.2;
+    filter: blur(2.6px);
+  }
+}
+
+.stageHint {
+  font-size: 0.82rem;
+  opacity: 0.72;
+}
+
+.activeModeBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(var(--grid-rgb, 255, 255, 255), 0.16);
+  background: rgba(var(--shadow-rgb, 0, 0, 0), 0.18);
+}
+
+.modeDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--experiment-accent, #B8EF72);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1080px) {
+  .controlsBar {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 960px), (pointer: coarse) {
+  .presetBtn,
+  .actionBtn,
+  .pill {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .swatch {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  .utilityBar {
+    padding: 0.9rem 1rem;
+  }
+
+  .controlsBar {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .stage {
+    padding: 1.15rem 1rem;
+    min-height: 290px;
+  }
+
+  .kineticTop,
+  .kineticShadow {
+    font-size: clamp(1.9rem, 11vw, 4.25rem);
+  }
+}
+
+@media (max-width: 390px) {
+  .kineticTop,
+  .kineticShadow {
+    font-size: clamp(1.7rem, 9.8vw, 2.5rem);
+  }
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .canvasSpotlight,
+  .kineticText,
+  .kineticTop::after,
+  .kineticShadow {
+    animation: none !important;
+  }
+}

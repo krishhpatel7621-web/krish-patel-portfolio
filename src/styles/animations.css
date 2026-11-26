@@ -1,0 +1,633 @@
+/* =====================================================================
+   ADVANCED CSS-FIRST CINEMATIC SCROLL ANIMATION SYSTEM
+   Architecture:
+   - Native CSS Scroll-Driven Animations (animation-timeline: scroll() / view())
+   - Named View Timelines (--horizontal-track, --stack-card, --hero-drift)
+   - CSS Keyframes, Clip-Path Masks, Sticky Stacking & Scroll-Snap
+   - CSS View Transitions API (@view-transition + named shared elements)
+   - Zero GSAP, zero Framer Motion, zero JS scroll event listeners.
+   ===================================================================== */
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 460ms;
+  animation-timing-function: var(--ease-editorial);
+}
+
+/* -----------------------------------------------------
+   1. GLOBAL SCROLL PROGRESS BAR (scroll(root))
+----------------------------------------------------- */
+.scroll-progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--color-blue) 0%, var(--color-lime) 100%);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 2;
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress-bar {
+    animation: progressGrow linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes progressGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* -----------------------------------------------------
+   2. HERO ENTRANCE CHOREOGRAPHY
+----------------------------------------------------- */
+.hero-kicker-reveal {
+  animation: kickerSlide 0.85s var(--ease-editorial) both;
+}
+
+.hero-brand-reveal {
+  overflow: hidden;
+  display: block;
+}
+
+.hero-brand-inner {
+  display: inline-block;
+  animation: brandLetterSettle 1.05s var(--ease-editorial) both;
+  animation-delay: 80ms;
+}
+
+.hero-line-clip {
+  overflow: hidden;
+  display: block;
+  padding-bottom: 0.28em;
+  margin-bottom: -0.22em;
+}
+
+.hero-line-inner {
+  display: block;
+  animation: heroLineReveal 0.92s var(--ease-editorial) both;
+  animation-delay: calc(var(--stagger, 0) * 105ms + 120ms);
+}
+
+.hero-fade-up {
+  animation: fadeSlideUp 0.72s var(--ease-editorial) both;
+  animation-delay: calc(var(--stagger, 0) * 80ms + 140ms);
+}
+
+.hero-media-reveal {
+  animation: heroMaskEntrance 1.2s var(--ease-editorial) both;
+  animation-delay: calc(var(--stagger, 0) * 135ms + 260ms);
+}
+
+@keyframes kickerSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes brandLetterSettle {
+  from {
+    opacity: 0;
+    transform: translateY(110%);
+    letter-spacing: 0.14em;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: -0.04em;
+    clip-path: inset(-15% -5% -25% -5%);
+  }
+}
+
+@keyframes heroLineReveal {
+  from {
+    opacity: 0;
+    transform: translateY(108%);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(-15% -5% -25% -5%);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroMaskEntrance {
+  from {
+    opacity: 0;
+    transform: scale(1.09) translateY(26px);
+    clip-path: inset(18% 4% 0% 4% round 24px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    clip-path: inset(0 0 0 0 round 20px);
+  }
+}
+
+/* Word-by-Word Staggered Mask Reveal */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.28em;
+  margin-bottom: -0.24em;
+}
+
+.word-inner {
+  display: inline-block;
+  animation: wordPopUp 0.78s var(--ease-editorial) both;
+  animation-delay: calc(var(--word-i, 0) * 55ms + 160ms);
+}
+
+@keyframes wordPopUp {
+  from {
+    opacity: 0;
+    transform: translateY(105%) rotate(1.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+/* Subtle Hero Ambient Geometric Drift */
+.hero-ambient-orb {
+  animation: ambientOrbDrift 14s ease-in-out infinite alternate;
+}
+
+@keyframes ambientOrbDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, 18px, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(18px, -16px, 0) scale(0.97);
+  }
+}
+
+/* Animated Hero Scroll Cue */
+.scroll-cue-line {
+  width: 1px;
+  height: 52px;
+  background: var(--color-stone-strong);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-cue-line::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 55%;
+  background: var(--color-blue);
+  animation: scrollIndicatorDrop 2s var(--ease-editorial) infinite;
+}
+
+@keyframes scrollIndicatorDrop {
+  0% { transform: translateY(-100%); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(200%); opacity: 0; }
+}
+
+.ambient-float {
+  animation: subtleFloat 7s ease-in-out infinite alternate;
+}
+
+.ambient-float-alt {
+  animation: subtleFloatAlt 8.5s ease-in-out infinite alternate;
+}
+
+@keyframes subtleFloat {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -12px, 0); }
+}
+
+@keyframes subtleFloatAlt {
+  from { transform: translate3d(0, 0, 0) rotate(-3deg); }
+  to { transform: translate3d(0, 10px, 0) rotate(-1deg); }
+}
+
+/* Continuous Marquee Strip */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* -----------------------------------------------------
+   3. NATIVE CSS SCROLL-DRIVEN ANIMATIONS (view())
+   Wrapped inside @supports (animation-timeline: view())
+   so unsupported browsers stay 100% visible (opacity: 1).
+----------------------------------------------------- */
+@supports (animation-timeline: view()) {
+  .reveal-on-scroll {
+    animation: scrollRevealUp linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 22%;
+  }
+
+  .reveal-clip-media {
+    animation: scrollMediaExpand linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+
+  .reveal-curtain {
+    animation: scrollCurtainWipe linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 24%;
+  }
+
+  .reveal-rule-draw {
+    transform-origin: 0 50%;
+    animation: ruleScaleDraw linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 32%;
+  }
+
+  .timeline-spine-fill {
+    transform-origin: 50% 0%;
+    animation: spineScaleDraw linear both;
+    animation-timeline: view();
+    animation-range: entry 5% exit 85%;
+  }
+
+  .parallax-scale-frame {
+    animation: gentleScaleParallax linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+
+  .parallax-float-layer {
+    animation: parallaxLayerLift linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+
+  /* Overlapping Section-Bridge Ghost Typography */
+  .scroll-bridge-left {
+    animation: bridgeSlideLeft linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+
+  .scroll-bridge-right {
+    animation: bridgeSlideRight linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+
+  /* Scroll-Driven Typography Illumination (color fill on scroll) */
+  .scroll-type-illuminate {
+    color: transparent;
+    background-image: linear-gradient(
+      90deg,
+      var(--illuminate-end, #171717) 50%,
+      var(--illuminate-start, #6A675F) 50%
+    );
+    background-size: 200% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: textIlluminateFill linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 42%;
+  }
+
+  /* Full-width media scale & clip expansion */
+  .scroll-expand-plate {
+    animation: plateExpand linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+
+  /* Scroll-linked section background tone shift */
+  .scroll-tone-shift {
+    animation: warmStoneShift linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 36%;
+  }
+}
+
+@keyframes scrollRevealUp {
+  from {
+    opacity: 0.92;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scrollMediaExpand {
+  from {
+    opacity: 0.92;
+    clip-path: inset(4% 2% 0% 2% round 18px);
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0% 0% 0% 0% round 16px);
+    transform: scale(1);
+  }
+}
+
+@keyframes scrollCurtainWipe {
+  from {
+    opacity: 0.92;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes plateExpand {
+  from {
+    clip-path: inset(3% 2% 3% 2% round 20px);
+    transform: scale(0.975);
+  }
+  to {
+    clip-path: inset(0% 0% 0% 0% round 16px);
+    transform: scale(1);
+  }
+}
+
+@keyframes ruleScaleDraw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes spineScaleDraw {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes gentleScaleParallax {
+  0% { transform: scale(1.055) translateY(18px); }
+  50% { transform: scale(1) translateY(0); }
+  100% { transform: scale(0.98) translateY(-14px); }
+}
+
+@keyframes parallaxLayerLift {
+  0% { transform: translateY(32px); }
+  100% { transform: translateY(-32px); }
+}
+
+@keyframes bridgeSlideLeft {
+  0% { transform: translateX(8%); }
+  100% { transform: translateX(-8%); }
+}
+
+@keyframes bridgeSlideRight {
+  0% { transform: translateX(-8%); }
+  100% { transform: translateX(8%); }
+}
+
+@keyframes textIlluminateFill {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+
+@keyframes warmStoneShift {
+  from { background-color: #F5F3EE; }
+  to { background-color: #EAE7DF; }
+}
+
+/* -----------------------------------------------------
+   4. INTERACTIVE HOVER, NAV & SOCIAL MICRO-MOTION
+----------------------------------------------------- */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: var(--color-blue);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-fast) var(--ease-editorial);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+.project-card-media {
+  overflow: hidden;
+}
+
+.project-card-media img {
+  transition: transform 0.72s var(--ease-editorial), filter 0.45s ease;
+}
+
+.project-card:hover .project-card-media img {
+  transform: scale(1.05);
+}
+
+.project-card-arrow {
+  transition: transform 0.35s var(--ease-editorial), background-color 0.25s ease, color 0.25s ease;
+}
+
+.project-card:hover .project-card-arrow {
+  transform: translate(3px, -3px);
+  background-color: var(--color-blue);
+  color: var(--color-surface);
+  border-color: var(--color-blue);
+}
+
+.social-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.58rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-stone-strong);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  transition: transform 0.26s var(--ease-editorial),
+              border-color 0.22s ease,
+              background-color 0.22s ease,
+              color 0.22s ease;
+}
+
+.social-pill:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-blue);
+  background: var(--color-blue);
+  color: var(--color-surface);
+}
+
+.social-pill--dark {
+  background: var(--color-dark-surface);
+  border-color: var(--color-dark-border);
+  color: var(--color-dark-text);
+}
+
+.social-pill--dark:hover {
+  background: var(--color-lime);
+  border-color: var(--color-lime);
+  color: var(--color-ink);
+}
+
+/* Smooth category filter appearance */
+@keyframes cardFilterIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.filter-enter {
+  animation: cardFilterIn 0.44s var(--ease-editorial) both;
+}
+
+/* 5. Sticky Project Layout */
+.sticky-col {
+  position: -webkit-sticky;
+  position: sticky;
+  top: calc(var(--nav-height) + 2rem);
+}
+
+@media (max-width: 960px), (max-height: 620px) {
+  .sticky-col {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .ambient-float,
+  .ambient-float-alt,
+  .hero-ambient-orb {
+    animation-duration: 18s;
+  }
+
+  @keyframes scrollRevealUp {
+    from {
+      opacity: 0.96;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes parallaxLayerLift {
+    0% { transform: translateY(12px); }
+    100% { transform: translateY(-12px); }
+  }
+}
+
+/* -----------------------------------------------------
+   6. REDUCED MOTION SAFETY OVERRIDE
+----------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero-kicker-reveal,
+  .hero-brand-inner,
+  .hero-line-inner,
+  .hero-fade-up,
+  .hero-media-reveal,
+  .word-inner,
+  .hero-ambient-orb,
+  .reveal-on-scroll,
+  .reveal-clip-media,
+  .reveal-curtain,
+  .reveal-rule-draw,
+  .timeline-spine-fill,
+  .parallax-scale-frame,
+  .parallax-float-layer,
+  .scroll-bridge-left,
+  .scroll-bridge-right,
+  .scroll-expand-plate,
+  .ambient-float,
+  .ambient-float-alt,
+  .marquee-track {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    letter-spacing: inherit !important;
+  }
+
+  .scroll-type-illuminate {
+    color: var(--illuminate-end, #171717) !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    animation: none !important;
+  }
+
+  .scroll-progress-bar {
+    display: none;
+  }
+}

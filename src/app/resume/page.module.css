@@ -1,0 +1,1066 @@
+.page {
+  padding-block: clamp(2.5rem, 5vw, 4.25rem) var(--section-py);
+}
+
+/* Recruiter Action Buttons Strip */
+.actionsBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+/* Hero Introduction & Snapshot */
+.heroBand {
+  background: var(--color-surface);
+  border: 1px solid var(--color-stone-strong);
+  border-top: 6px solid var(--color-blue);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.topMetaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.locationBadge {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  padding: 0.28rem 0.7rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-stone);
+  background: var(--color-bg);
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-stone);
+}
+
+.nameTitle {
+  font-size: clamp(1.85rem, 6vw, 4.75rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+}
+
+.roleHeadline {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  font-weight: 600;
+  color: var(--color-ink);
+  line-height: 1.15;
+}
+
+.blueAccent {
+  color: var(--color-blue);
+}
+
+.identityPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-top: 0.35rem;
+}
+
+.identityTag {
+  padding: 0.34rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-lime);
+  border: 1px solid var(--color-lime-deep);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.summarySplit {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.summaryBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.microSectionLabel {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--color-blue);
+}
+
+.summaryText {
+  font-size: clamp(1rem, 1.35vw, 1.12rem);
+  line-height: 1.65;
+  color: var(--color-ink-muted);
+}
+
+.snapshotGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.snapshotCell {
+  background: var(--color-bg);
+  border: 1px solid var(--color-stone);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.snapshotCell span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-subtle);
+}
+
+.snapshotCell strong {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  color: var(--color-ink);
+  line-height: 1.3;
+}
+
+.toolbarWrap {
+  padding-top: 0.25rem;
+}
+
+.contactRibbon {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.9rem 1.25rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--color-stone);
+}
+
+.contactItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  transition: transform 0.22s var(--ease-editorial), color 0.2s ease;
+}
+
+.contactItem:hover {
+  transform: translateY(-2px);
+  color: var(--color-blue);
+}
+
+.contactKey {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-subtle);
+}
+
+.contactItem strong {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: inherit;
+  word-break: break-word;
+}
+
+.inlineSocial {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Main Structured Resume Sections */
+.resumeDocument {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 6vw, 4.75rem);
+}
+
+.sectionBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.sectionHeaderRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-stone);
+}
+
+.sectionHeading {
+  margin-top: 0.5rem;
+  font-size: var(--text-3xl);
+  font-weight: 700;
+}
+
+.sectionNote {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+}
+
+.sectionIntro {
+  margin-top: 0.65rem;
+  color: var(--color-ink-muted);
+  max-width: 64ch;
+  line-height: 1.6;
+}
+
+.allWorkLink,
+.caseLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--color-blue);
+  transition: transform 0.2s ease;
+}
+
+.allWorkLink:hover,
+.caseLink:hover {
+  text-decoration: underline;
+}
+
+/* Experience Timeline */
+.timelineShell {
+  position: relative;
+  padding-left: clamp(1.35rem, 3vw, 2.25rem);
+}
+
+.timelineTrack {
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: var(--color-stone);
+}
+
+.timelineTrackFill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--color-blue) 0%, var(--color-lime) 100%);
+}
+
+.timelineList {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.expCard {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-stone-strong);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.timelineNode {
+  position: absolute;
+  left: calc(clamp(1.35rem, 3vw, 2.25rem) * -1 - 5px);
+  top: 2rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-blue);
+  border: 3px solid var(--color-bg);
+  box-shadow: 0 0 0 1px var(--color-blue);
+}
+
+.expHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-stone);
+}
+
+.expTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.expNumber {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-blue);
+}
+
+.expRole {
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.expOrg {
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  font-size: 0.96rem;
+}
+
+.expDurationCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.expDurationBadge {
+  padding: 0.32rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.expLength {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--color-ink-subtle);
+}
+
+.expDesc {
+  color: var(--color-ink);
+  font-size: 1rem;
+  line-height: 1.62;
+  max-width: 70ch;
+}
+
+.expRespWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.subLabel {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-ink-subtle);
+}
+
+.bulletGrid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1.75rem;
+}
+
+.bulletGrid li {
+  position: relative;
+  padding-left: 1.05rem;
+  font-size: 0.92rem;
+  color: var(--color-ink-muted);
+  line-height: 1.52;
+}
+
+.bulletGrid li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--color-blue);
+}
+
+.discrepancyBox {
+  background: #FFF9EB;
+  border: 1px solid #E5C158;
+  border-left: 4px solid #C68A00;
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.discrepancyTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.discrepancyBadge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #7D5300;
+}
+
+.discrepancyDates {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #5C4309;
+}
+
+.discrepancyBox p {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #4A380E;
+}
+
+.expFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-stone);
+}
+
+.skillTagRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.skillTag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.74rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-stone);
+  background: var(--color-bg);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  transition: transform 0.22s var(--ease-editorial),
+              border-color 0.2s ease,
+              background-color 0.2s ease,
+              color 0.2s ease;
+}
+
+.skillTag:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-blue);
+  background: var(--color-blue);
+  color: var(--color-surface);
+}
+
+.evidenceRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.evidenceLabel {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-ink-subtle);
+}
+
+.evidenceLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-blue);
+}
+
+.evidenceLink:hover {
+  text-decoration: underline;
+}
+
+/* Education Banner */
+.eduBanner {
+  background: var(--color-surface);
+  border: 1px solid var(--color-stone-strong);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.eduMain {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.eduDegree {
+  margin-top: 0.35rem;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+}
+
+.eduUniversity {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-blue);
+}
+
+.eduCollege {
+  color: var(--color-ink-muted);
+  font-size: 0.94rem;
+}
+
+.eduRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  padding: 0.9rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  border: 1px solid var(--color-stone);
+}
+
+.eduDurationLabel {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-ink-subtle);
+}
+
+.eduDuration {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--color-ink);
+}
+
+/* Dedicated Social Media Management Spotlight */
+.socialSpotlight {
+  background: var(--color-dark-bg);
+  color: var(--color-dark-text);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  border: 1px solid var(--color-dark-border);
+}
+
+.socialLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.spotlightBadge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-lime);
+}
+
+.spotlightTitle {
+  font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+}
+
+.spotlightCopy {
+  color: var(--color-dark-muted);
+  font-size: 0.96rem;
+  line-height: 1.62;
+}
+
+.spotlightGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.spotlightPill {
+  padding: 0.42rem 0.82rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-dark-border);
+  background: var(--color-dark-surface);
+  color: var(--color-surface);
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: transform 0.22s var(--ease-editorial), border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.spotlightPill:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-lime);
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+
+/* Core Skill Categories A, B, C, E, F */
+.skillsMatrix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.skillCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-stone-strong);
+  border-radius: var(--radius-lg);
+  padding: 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.skillCardHead {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--color-stone);
+}
+
+.skillCode {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--color-blue);
+}
+
+.skillGroupTitle {
+  font-size: 1.15rem;
+}
+
+/* Tools & Stack 4-Col Ledger */
+.toolsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.toolGroupCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-stone-strong);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.toolCategoryHeading {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-blue);
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--color-stone);
+}
+
+.toolList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.toolList li {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+/* Live Websites Showcase Grid */
+.liveSitesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.liveSiteCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-stone-strong);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.liveThumbWrap {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-stone);
+  background: var(--color-stone);
+}
+
+.liveThumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.55s var(--ease-editorial);
+}
+
+.liveSiteCard:hover .liveThumb {
+  transform: scale(1.03);
+}
+
+.liveCardBody {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  flex: 1;
+}
+
+.liveCardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.liveNumber {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--color-blue);
+}
+
+.liveTitle {
+  font-size: 1.4rem;
+}
+
+.liveDesc,
+.liveContrib {
+  font-size: 0.92rem;
+  color: var(--color-ink-muted);
+  line-height: 1.55;
+}
+
+.liveContrib strong {
+  color: var(--color-ink);
+}
+
+.liveActions {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+/* Selected Creative Projects Grid */
+.selectedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.projCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-stone-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.projMediaLink {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-stone);
+  background: var(--color-dark-surface);
+}
+
+.projImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.6s var(--ease-editorial);
+}
+
+.projCard:hover .projImg {
+  transform: scale(1.05);
+}
+
+.projBody {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.projCat {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-blue);
+}
+
+.projTitle {
+  font-size: 1.08rem;
+  line-height: 1.28;
+}
+
+.projTitle a:hover {
+  color: var(--color-blue);
+}
+
+.projDesc {
+  font-size: 0.88rem;
+  color: var(--color-ink-muted);
+  line-height: 1.52;
+}
+
+.projFooter {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--color-stone);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.projTools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.miniTool {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  border: 1px solid var(--color-stone);
+  color: var(--color-ink-muted);
+}
+
+/* Closing Recruiter Invitation */
+.closingBanner {
+  margin-top: clamp(3rem, 6vw, 4.75rem);
+  background: var(--color-ink);
+  color: var(--color-dark-text);
+  border-radius: var(--radius-xl);
+  padding: clamp(2rem, 4.5vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.closingBanner :global(.btn--outline) {
+  color: var(--color-surface);
+  border-color: var(--color-dark-border);
+}
+
+.closingBanner :global(.btn--outline):hover {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border-color: var(--color-surface);
+}
+
+.closingBanner :global(.btn--primary) {
+  background: var(--color-lime);
+  border-color: var(--color-lime);
+  color: var(--color-ink);
+}
+
+.closingContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.closingHeading {
+  font-size: clamp(1.55rem, 3.2vw, 2.45rem);
+  max-width: 28ch;
+  line-height: 1.12;
+}
+
+@media (max-width: 1120px) {
+  .contactRibbon {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .selectedGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .toolsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .summarySplit,
+  .socialSpotlight,
+  .skillsMatrix,
+  .liveSitesGrid,
+  .bulletGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .expDurationCol,
+  .eduRight {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .contactRibbon,
+  .snapshotGrid,
+  .toolsGrid,
+  .selectedGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .heroBand {
+    padding: 1.25rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .expCard {
+    padding: 1.15rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .socialSpotlight,
+  .closingBanner {
+    padding: 1.35rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .timelineShell {
+    padding-left: 0;
+  }
+
+  .timelineTrack,
+  .timelineNode {
+    display: none;
+  }
+}
+
+/* Clean Dedicated Print Stylesheet (only resume dossier prints cleanly on A4) */
+@media print {
+  @page {
+    size: A4;
+    margin: 11mm;
+  }
+
+  .page {
+    padding-block: 0 !important;
+  }
+
+  .heroBand,
+  .expCard,
+  .eduBanner,
+  .socialSpotlight,
+  .skillCard,
+  .toolGroupCard,
+  .liveSiteCard,
+  .projCard {
+    background: #FFFFFF !important;
+    color: #171717 !important;
+    border-color: #D0CEC8 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .socialSpotlight {
+    border: 1.5px solid #171717 !important;
+  }
+
+  .spotlightTitle,
+  .spotlightCopy,
+  .spotlightBadge {
+    color: #171717 !important;
+  }
+
+  .spotlightPill {
+    background: #F5F3EE !important;
+    color: #171717 !important;
+    border-color: #C5C3BC !important;
+  }
+
+  .liveThumbWrap,
+  .projMediaLink,
+  .timelineTrack,
+  .timelineNode {
+    display: none !important;
+  }
+
+  .timelineShell {
+    padding-left: 0 !important;
+  }
+
+  .resumeDocument {
+    gap: 1.25rem !important;
+  }
+
+  .sectionBlock {
+    gap: 0.75rem !important;
+  }
+
+  .heroBand {
+    margin-bottom: 1.25rem !important;
+    padding: 1rem !important;
+  }
+
+  .nameTitle {
+    font-size: 2rem !important;
+  }
+
+  .sectionHeading {
+    font-size: 1.25rem !important;
+  }
+}

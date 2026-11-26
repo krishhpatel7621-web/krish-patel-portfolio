@@ -1,0 +1,132 @@
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.cardLink {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  height: 100%;
+}
+
+.mediaBox {
+  aspect-ratio: 16 / 11;
+  background: var(--color-surface);
+  position: relative;
+}
+
+.compact .mediaBox {
+  aspect-ratio: 4 / 3;
+}
+
+.primaryImg,
+.hoverImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hoverImg {
+  opacity: 0;
+  transition: opacity 0.48s var(--ease-editorial), transform 0.7s var(--ease-editorial);
+}
+
+.card:hover .hoverImg {
+  opacity: 1;
+  transform: scale(1.045);
+}
+
+.topMeta {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  right: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.indexChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: rgba(23, 23, 23, 0.85);
+  color: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.title {
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  font-weight: 600;
+  color: var(--color-ink);
+  transition: color 0.22s ease;
+}
+
+.card:hover .title {
+  color: var(--color-blue);
+}
+
+.subtitle {
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  color: var(--color-ink-muted);
+}
+
+.arrowCircle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--color-stone-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-ink);
+}
+
+.summary {
+  font-size: 0.94rem;
+  color: var(--color-ink-muted);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.footerMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--color-ink-subtle);
+  padding-top: 0.25rem;
+}
+
+.dot {
+  color: var(--color-stone-strong);
+}

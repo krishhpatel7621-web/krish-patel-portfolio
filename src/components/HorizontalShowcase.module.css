@@ -1,0 +1,263 @@
+.runway {
+  position: relative;
+  background: var(--color-dark-bg);
+  color: var(--color-dark-text);
+  border-block: 1px solid var(--color-dark-border);
+  overflow-x: clip;
+  scroll-margin-top: var(--nav-height);
+}
+
+.stickyStage {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.stageHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.stageTitle {
+  margin-top: 0.75rem;
+  font-size: var(--text-3xl);
+  max-width: 24ch;
+}
+
+.headerRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.scrollCueText {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--color-dark-muted);
+}
+
+.progressTrack {
+  width: 180px;
+  height: 3px;
+  background: var(--color-dark-border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progressFill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-lime), var(--color-blue));
+  transform-origin: 0 50%;
+}
+
+.viewportMask {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  padding-inline: max(var(--gutter), calc((100vw - var(--container-max)) / 2 + var(--gutter)));
+  padding-bottom: 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-lime) transparent;
+}
+
+.horizontalRail {
+  display: flex;
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  width: max-content;
+}
+
+.slideCard {
+  width: clamp(248px, 72vw, 500px);
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+.slideLink {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.slideMedia {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-dark-border);
+  background: #101010;
+}
+
+.slideMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.slideNum {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(17, 17, 17, 0.85);
+  color: var(--color-lime);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.slideCat {
+  position: absolute;
+  bottom: 0.85rem;
+  left: 0.85rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-ink);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.slideMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.slideTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.slideTitleRow h3 {
+  font-size: 1.32rem;
+  transition: color 0.22s ease;
+}
+
+.slideCard:hover .slideTitleRow h3 {
+  color: var(--color-lime);
+}
+
+.arrowBadge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--color-dark-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-surface);
+  flex-shrink: 0;
+}
+
+.slideMeta p {
+  font-size: 0.9rem;
+  color: var(--color-dark-muted);
+  line-height: 1.45;
+}
+
+.slideYear {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--color-blue);
+}
+
+/* Desktop True Vertical-Scroll -> Horizontal-Track CSS Animation */
+@media (min-width: 961px) and (min-height: 680px) {
+  .slideCard {
+    width: clamp(320px, 38vw, 500px);
+  }
+
+  @supports (animation-timeline: view()) {
+    .runway {
+      height: clamp(1350px, 195vh, 1850px);
+      view-timeline-name: --horizontal-exhibition;
+      view-timeline-axis: block;
+    }
+
+    .stickyStage {
+      position: -webkit-sticky;
+      position: sticky;
+      top: var(--nav-height);
+      height: calc(100vh - var(--nav-height));
+      height: calc(100dvh - var(--nav-height));
+      justify-content: center;
+      padding-block: 1.25rem;
+      overflow: hidden;
+    }
+
+    .viewportMask {
+      overflow: hidden;
+      scroll-snap-type: none;
+      padding-bottom: 0;
+    }
+
+    .horizontalRail {
+      will-change: transform;
+      animation: glideHorizontalRail linear both;
+      animation-timeline: --horizontal-exhibition;
+      animation-range: contain 0% contain 100%;
+    }
+
+    .progressFill {
+      animation: fillProgressBar linear both;
+      animation-timeline: --horizontal-exhibition;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+
+@media (max-width: 960px) {
+  .headerRight {
+    align-items: flex-start;
+  }
+}
+
+@keyframes glideHorizontalRail {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% + min(88vw, 1320px)));
+  }
+}
+
+@keyframes fillProgressBar {
+  from {
+    transform: scaleX(0.08);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .runway {
+    height: auto !important;
+  }
+
+  .stickyStage {
+    position: static !important;
+    height: auto !important;
+  }
+
+  .viewportMask {
+    overflow-x: auto !important;
+  }
+
+  .horizontalRail,
+  .progressFill {
+    animation: none !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,351 @@
+.hero {
+  padding-block: clamp(3rem, 6vw, 5rem) 2.5rem;
+}
+
+.title {
+  margin-top: 1.15rem;
+  font-size: var(--text-hero);
+  line-height: 1.03;
+  max-width: 17ch;
+  margin-bottom: 1.25rem;
+}
+
+.blue {
+  color: var(--color-blue);
+}
+
+.subtitle {
+  max-width: 56ch;
+  color: var(--color-ink-muted);
+  font-size: var(--text-lg);
+  line-height: 1.6;
+}
+
+.timelineSection {
+  padding-bottom: var(--section-py);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.eduPanel {
+  background: var(--color-dark-bg);
+  color: var(--color-dark-text);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.35rem, 3.2vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.eduDegree {
+  font-size: clamp(1.55rem, 2.4vw, 2rem);
+  margin-top: 0.35rem;
+}
+
+.eduUni {
+  font-weight: 600;
+  color: var(--color-lime);
+}
+
+.eduCollege {
+  font-size: 0.9rem;
+  color: var(--color-dark-muted);
+  line-height: 1.5;
+}
+
+.eduPeriod {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-dark-border);
+  background: var(--color-dark-surface);
+}
+
+.eduList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--color-dark-border);
+  padding-top: 1rem;
+}
+
+.eduList li {
+  font-size: 0.92rem;
+  color: var(--color-dark-muted);
+  line-height: 1.55;
+}
+
+.eduProof {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-dark-border);
+  background: var(--color-dark-surface);
+}
+
+.eduProof img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.eduProof span {
+  display: block;
+  padding: 0.65rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--color-dark-muted);
+}
+
+.timelineWrap {
+  position: relative;
+  padding-left: clamp(1.75rem, 3vw, 2.75rem);
+  min-width: 0;
+}
+
+.spineTrack {
+  position: absolute;
+  left: 6px;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: var(--color-stone);
+}
+
+.spineFill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--color-blue) 0%, var(--color-lime) 100%);
+}
+
+.expStack {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.expEntry {
+  position: relative;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--color-stone);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.expEntry:last-child {
+  border-bottom: 0;
+}
+
+.timelineNode {
+  position: absolute;
+  left: calc(-1 * clamp(1.75rem, 3vw, 2.75rem) + 1px);
+  top: 0.35rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-blue);
+  border: 2px solid var(--color-bg);
+  box-shadow: 0 0 0 2px var(--color-blue);
+}
+
+.expHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.expBadges {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.expIndex {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-blue);
+}
+
+.periodText {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.expRole {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+.expOrg {
+  font-weight: 600;
+  color: var(--color-blue);
+  font-size: 0.96rem;
+}
+
+.expSummary {
+  color: var(--color-ink-muted);
+  line-height: 1.65;
+}
+
+.respBox {
+  margin-top: 0.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-stone);
+}
+
+.respBox h3 {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-ink-subtle);
+  margin-bottom: 0.75rem;
+}
+
+.respList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.58rem;
+}
+
+.respList li {
+  position: relative;
+  padding-left: 1.15rem;
+  font-size: 0.96rem;
+  color: var(--color-ink-muted);
+  line-height: 1.55;
+}
+
+.respList li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--color-blue);
+}
+
+.certPanel {
+  margin-top: 0.5rem;
+  padding: 1.25rem 1.4rem;
+  border-left: 3px solid var(--color-lime-deep);
+  background: var(--color-surface);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.certTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.certBadge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #205212;
+  background: var(--color-lime);
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.35rem;
+}
+
+.certTop h4 {
+  font-size: 1.05rem;
+}
+
+.certDate {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+}
+
+.certIssuer {
+  font-size: 0.88rem;
+  color: var(--color-ink-muted);
+}
+
+.certNote {
+  font-size: 0.8rem;
+  color: var(--color-ink-subtle);
+  overflow-wrap: anywhere;
+}
+
+.certNote code {
+  font-family: var(--font-mono);
+  color: var(--color-blue);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.expFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+.toolsWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.evidenceLink {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-blue);
+}
+
+.evidenceLink:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .eduPanel {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .timelineWrap {
+    padding-left: 0;
+  }
+
+  .spineTrack,
+  .timelineNode {
+    display: none;
+  }
+
+  .certPanel {
+    padding: 1rem 1.05rem;
+  }
+}
